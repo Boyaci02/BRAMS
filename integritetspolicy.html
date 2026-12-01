@@ -31,6 +31,8 @@
         .pill-button { border-radius: 9999px; padding: 12px 32px; font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.1em; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
         #navbar { background-color: transparent; transition: transform 0.4s ease, background-color 0.3s ease, box-shadow 0.3s ease; }
         #navbar.nav-active { background-color: #ffffff; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        /* 1/12 2026: sidhuvudet är mörkt, så navet är vitt tills det blir vitt kort vid scroll (som på restaurangsidorna) */
+        #navbar.nav-active .nav-logo, #navbar.nav-active .nav-link, #navbar.nav-active [data-menu="open"], #navbar.nav-active .group > button { color: #000; }
         #navbar.nav-hidden { transform: translateY(-100%); }
         #menu-drawer { transition: transform 0.5s cubic-bezier(0.32, 0, 0.07, 1); transform: translateX(100%); }
         #menu-drawer.open { transform: translateX(0); }
@@ -112,9 +114,9 @@
     <!-- Navigation -->
     <nav id="navbar" class="fixed top-0 left-0 w-full z-50 p-4 md:p-6 flex justify-between items-center">
         <a href="https://brams.se/" class="flex items-center gap-3 min-h-[44px]">
-            <span class="nav-logo text-black font-display text-3xl transition-colors">BRAMS</span>
+            <span class="nav-logo text-white font-display text-3xl transition-colors">BRAMS</span>
         </a>
-        <div class="hidden lg:flex items-center gap-10 text-sm font-bold uppercase tracking-[0.18em] text-black">
+        <div class="hidden lg:flex items-center gap-10 text-sm font-bold uppercase tracking-[0.18em] text-white">
             <a href="https://brams.se/" class="nav-link hover:text-brand-gold transition-colors min-h-[44px] inline-flex items-center" data-i18n="nav.home">Hem</a>
             <a href="https://brams.se/menu" class="nav-link hover:text-brand-gold transition-colors min-h-[44px] inline-flex items-center" data-i18n="nav.menu">Meny</a>
             <a href="https://brams.se/locations" class="nav-link hover:text-brand-gold transition-colors min-h-[44px] inline-flex items-center" data-i18n="nav.locations">Restauranger</a>
@@ -138,7 +140,7 @@
                 </div>
             </div>
             <a href="https://order.qopla.com/v2/bramsburgers" target="_blank" class="pill-button bg-brand-gold-deep text-white shadow-lg" data-i18n="nav.order">Beställ</a>
-            <button data-menu="open" class="lg:hidden text-black p-2 hover:bg-black/5 rounded-full transition-colors" aria-label="Öppna meny" data-i18n-aria="a11y.menuOpen">
+            <button data-menu="open" class="lg:hidden text-white p-2 hover:bg-white/10 rounded-full transition-colors" aria-label="Öppna meny" data-i18n-aria="a11y.menuOpen">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
             </button>
         </div>
