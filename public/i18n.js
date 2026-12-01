@@ -1,5 +1,7 @@
 const BRAMS_TRANSLATIONS = {
     sv: {
+        // Tillgänglighet (aria-label via data-i18n-aria)
+        'a11y.menuOpen': 'Öppna meny', 'a11y.menuClose': 'Stäng meny', 'a11y.instagram': 'Brams på Instagram', 'a11y.tiktok': 'Brams på TikTok', 'a11y.facebook': 'Brams på Facebook', 'a11y.youtube': 'Brams på YouTube',
         'om.where': 'Var vill du beställa ifrån?', 'om.how': 'Hur vill du beställa?', 'om.pickup': 'Avhämtning', 'om.online': 'Online beställning', 'om.delivery': 'Hemleverans', 'om.back': 'Tillbaka', 'om.order': 'Beställ',
         // Nav
         'nav.home': 'Hem', 'nav.menu': 'Meny', 'nav.locations': 'Restauranger',
@@ -211,6 +213,8 @@ const BRAMS_TRANSLATIONS = {
         'ft.form.submit': 'SKICKA BOKNINGSFÖRFRÅGAN',
     },
     en: {
+        // Tillgänglighet (aria-label via data-i18n-aria)
+        'a11y.menuOpen': 'Open menu', 'a11y.menuClose': 'Close menu', 'a11y.instagram': 'Brams on Instagram', 'a11y.tiktok': 'Brams on TikTok', 'a11y.facebook': 'Brams on Facebook', 'a11y.youtube': 'Brams on YouTube',
         'om.where': 'Where do you want to order from?', 'om.how': 'How do you want to order?', 'om.pickup': 'Pickup', 'om.online': 'Online order', 'om.delivery': 'Delivery', 'om.back': 'Back', 'om.order': 'Order',
         'nav.home': 'Home', 'nav.menu': 'Menu', 'nav.locations': 'Restaurants',
         'nav.about': 'About us', 'nav.contact': 'Contact', 'nav.order': 'Order', 'nav.ask': 'Ask us',
@@ -416,6 +420,8 @@ const BRAMS_TRANSLATIONS = {
         'ft.form.submit': 'SEND BOOKING REQUEST',
     },
     ur: {
+        // Tillgänglighet (aria-label via data-i18n-aria)
+        'a11y.menuOpen': 'مینو کھولیں', 'a11y.menuClose': 'مینو بند کریں', 'a11y.instagram': 'Brams انسٹاگرام پر', 'a11y.tiktok': 'Brams ٹک ٹاک پر', 'a11y.facebook': 'Brams فیس بک پر', 'a11y.youtube': 'Brams یوٹیوب پر',
         'om.where': 'آپ کہاں سے آرڈر کرنا چاہتے ہیں؟', 'om.how': 'آپ کیسے آرڈر کرنا چاہتے ہیں؟', 'om.pickup': 'پک اپ', 'om.online': 'آن لائن آرڈر', 'om.delivery': 'ہوم ڈیلیوری', 'om.back': 'واپس', 'om.order': 'آرڈر',
         'nav.home': 'ہوم', 'nav.menu': 'مینو', 'nav.locations': 'ریستوران',
         'nav.about': 'ہمارے بارے میں', 'nav.contact': 'رابطہ', 'nav.order': 'آرڈر', 'nav.ask': 'ہم سے پوچھیں',
@@ -620,6 +626,8 @@ const BRAMS_TRANSLATIONS = {
         'ft.form.submit': 'بکنگ کی درخواست بھیجیں',
     },
     ar: {
+        // Tillgänglighet (aria-label via data-i18n-aria)
+        'a11y.menuOpen': 'فتح القائمة', 'a11y.menuClose': 'إغلاق القائمة', 'a11y.instagram': 'Brams على إنستغرام', 'a11y.tiktok': 'Brams على تيك توك', 'a11y.facebook': 'Brams على فيسبوك', 'a11y.youtube': 'Brams على يوتيوب',
         'om.where': 'من أين تريد أن تطلب؟', 'om.how': 'كيف تريد أن تطلب؟', 'om.pickup': 'استلام', 'om.online': 'طلب عبر الإنترنت', 'om.delivery': 'توصيل للمنزل', 'om.back': 'رجوع', 'om.order': 'اطلب',
         'nav.home': 'الرئيسية', 'nav.menu': 'القائمة', 'nav.locations': 'المطاعم',
         'nav.about': 'معلومات عنا', 'nav.contact': 'اتصل بنا', 'nav.order': 'اطلب الآن', 'nav.ask': 'اسألنا',
@@ -824,6 +832,8 @@ const BRAMS_TRANSLATIONS = {
         'ft.form.submit': 'إرسال طلب الحجز',
     },
     so: {
+        // Tillgänglighet (aria-label via data-i18n-aria)
+        'a11y.menuOpen': 'Fur menu-ga', 'a11y.menuClose': 'Xir menu-ga', 'a11y.instagram': 'Brams ee Instagram', 'a11y.tiktok': 'Brams ee TikTok', 'a11y.facebook': 'Brams ee Facebook', 'a11y.youtube': 'Brams ee YouTube',
         'om.where': 'Xaggee ka dalbanaysaa?', 'om.how': 'Sidee rabtaa inaad u dalbato?', 'om.pickup': 'Qaadasho', 'om.online': 'Dalab online', 'om.delivery': 'Guriga keenid', 'om.back': 'Dib u noqo', 'om.order': 'Dalbo',
         // Nav
         'nav.home': 'Hoyga', 'nav.menu': 'Menu', 'nav.locations': 'Restaurants',
@@ -1041,6 +1051,10 @@ function setLanguage(lang) {
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (t[key] !== undefined) el.innerHTML = t[key];
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        const key = el.getAttribute('data-i18n-aria');
+        if (t[key] !== undefined) el.setAttribute('aria-label', t[key]);
     });
     // Update lang label in desktop switcher
     document.querySelectorAll('.lang-current').forEach(el => {

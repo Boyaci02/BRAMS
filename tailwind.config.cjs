@@ -8,6 +8,10 @@ module.exports = {
         'brand-black': '#0c0c0c',
         'brand-green': '#2d4a3e',
         'brand-gold': '#c68c17',
+        // Tillgänglighet 1/12 2026 (WCAG AA 4.5:1): samma guldton, bara mörkare där text ska läsas.
+        'brand-gold-deep': '#996c12', // fyllning bakom vit text (knappar, badges)
+        'brand-gold-ink': '#886010',  // guldtext på ljus/krämig bakgrund
+        'brand-green-light': '#45725f', // gröna stora siffror/rubriker på mörka kort
         'brand-cream': 'rgb(var(--brand-cream-rgb) / <alpha-value>)',
         'max-green': '#008435',
         'max-red': '#e31b23',
